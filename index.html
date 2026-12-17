@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 
 /* ——— экран */
 .screen{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(14px,3.4vh,36px);padding:var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l)}
+  gap:clamp(14px,3.4vh,36px);padding:var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l);justify-content:safe center}
 header{display:flex;flex-direction:column;align-items:center;animation:drop .9s cubic-bezier(.2,1.3,.4,1) both}
 .logo{display:block;width:min(78vw,100vh,920px);height:auto;overflow:visible;filter:drop-shadow(0 14px 18px rgba(20,8,45,.45))}
 .logo.tall{display:none;width:min(84vw,520px)}
@@ -75,9 +75,10 @@ header{display:flex;flex-direction:column;align-items:center;animation:drop .9s 
 @keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 
-/* ——— игры: карточки-наклейки, сколько бы их ни было */
-.games{width:100%;max-width:1240px;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:clamp(18px,3vw,40px)}
-.game{position:relative;flex:0 1 min(44vw,540px);display:flex;flex-direction:column;padding:clamp(10px,1.4vw,14px);color:var(--ink);text-decoration:none;
+/* ——— игры: плитки на одном экране. Ширину плитки (--tw) и вид (card, compact, icon) подбирает скрипт:
+   чем больше игр, тем меньше плитки — до размера иконок приложений; прокрутка — только если не влезают и так */
+.games{width:100%;max-width:1240px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--gap,24px)}
+.game{position:relative;flex:0 0 var(--tw,320px);width:var(--tw,320px);display:flex;flex-direction:column;padding:clamp(8px,1.2vw,14px);color:var(--ink);text-decoration:none;
   background:var(--paper);border:4px solid var(--ink);border-radius:30px 26px 34px 24px/26px 34px 24px 32px;
   box-shadow:0 9px 0 var(--ink),0 22px 34px rgba(20,8,45,.45);transition:transform .16s cubic-bezier(.2,1.4,.4,1),box-shadow .16s ease;
   animation:rise .6s cubic-bezier(.2,1.2,.4,1) backwards}
@@ -87,7 +88,7 @@ header{display:flex;flex-direction:column;align-items:center;animation:drop .9s 
 .game:active{transform:translateY(4px);box-shadow:0 4px 0 var(--ink),0 10px 16px rgba(20,8,45,.4)}
 .shot{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid var(--ink);border-radius:20px 18px 22px 16px/18px 22px 16px 20px;background:#3a2466}
 .shot img{width:100%;height:100%;object-fit:cover}
-.gt{display:block;width:88%;height:auto;margin:clamp(-46px,-4.6vw,-24px) auto 0;position:relative;overflow:visible;filter:drop-shadow(0 6px 8px rgba(20,8,45,.35))}
+.gt{display:block;width:88%;height:auto;margin:calc(var(--tw,320px) * -0.085) auto 0;position:relative;overflow:visible;filter:drop-shadow(0 6px 8px rgba(20,8,45,.35))}
 .about{margin:4px 6px 0;font:700 clamp(14px,1.9vmin,18px)/1.3 var(--text);color:var(--ink2);text-align:center;text-wrap:balance}
 .play{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:58px;margin:clamp(10px,1.6vh,16px) 0 6px;padding:.34em 1.7em .44em;
   font:800 clamp(22px,3.4vmin,30px)/1.1 var(--display);color:var(--ink);white-space:nowrap;
@@ -95,7 +96,29 @@ header{display:flex;flex-direction:column;align-items:center;animation:drop .9s 
   border-radius:255px 22px 225px 22px/22px 225px 22px 255px;box-shadow:0 6px 0 var(--ink)}
 .play svg{width:.8em;height:.8em;fill:var(--ink)}
 .game:active .play{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)}
-
+/* кружок ▶ на картинке — в маленьких плитках вместо кнопки «Играть» */
+.go{display:none;position:absolute;right:6%;bottom:7%;width:clamp(30px,28%,58px);aspect-ratio:1;border-radius:50%;place-items:center;
+  background:linear-gradient(180deg,#ffe27a 0%,var(--sun) 55%,#ffb52e 100%);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.go svg{width:46%;height:46%;margin-left:8%;fill:var(--ink)}
+.gname{display:none;margin:8px 2px 0;font:800 clamp(14px,calc(var(--tw,120px) * 0.13),19px)/1.15 var(--display);color:#fff;text-align:center;text-wrap:balance;
+  text-shadow:0 2px 0 var(--ink),0 0 2px var(--ink),0 3px 8px rgba(20,8,45,.8)}
+/* поменьше: без описания, вместо кнопки — ▶ на картинке */
+.games.compact .about,.games.compact .play{display:none}
+.games.compact .go{display:grid;top:7%;bottom:auto}
+.games.compact .game{padding:8px 8px 10px;border-width:3px;box-shadow:0 6px 0 var(--ink),0 14px 22px rgba(20,8,45,.4)}
+/* иконки, как у приложений: квадратная картинка, под ней название */
+.games.icon .game{padding:0;background:none;border:0;box-shadow:none;transform:none}
+.games.icon .game:hover,.games.icon .game:focus-visible{transform:translateY(-5px) scale(1.04)}
+.games.icon .game:active{transform:translateY(3px) scale(.97);box-shadow:none}
+.games.icon .shot{aspect-ratio:1;border-width:3px;border-radius:24%;box-shadow:0 6px 0 var(--ink),0 12px 18px rgba(20,8,45,.45)}
+.games.icon .gt,.games.icon .about,.games.icon .play{display:none}
+.games.icon .go{display:grid;right:5%;bottom:5%;width:34%}
+.games.icon .gname{display:block}
+/* шапка поменьше, когда игр много или экран низкий */
+body.tight .logo.wide{width:min(60vw,62vh,700px)}
+body.tight .logo.tall{width:min(58vw,300px)}
+body.tight .tag,body.tight .made{display:none}
+body.tight .screen{gap:clamp(10px,2.2vh,22px)}
 .made{margin:0;font:600 clamp(13px,1.9vmin,16px)/1.3 var(--text);color:rgba(255,255,255,.8);text-align:center;text-shadow:0 1px 6px rgba(20,8,45,.8)}
 
 /* телефон стоя и узкие экраны: игры друг под другом, название в две строки */
@@ -104,22 +127,12 @@ header{display:flex;flex-direction:column;align-items:center;animation:drop .9s 
   .logo.tall{display:block}
   .sun{width:clamp(64px,14vw,120px);right:-8px}
 }
-/* узкий телефон стоя: карточки друг под другом (листаются); планшет стоя — рядом, всё на одном экране */
-@media (max-width:699px){
-  .logo.tall{width:min(74vw,420px)}
-  .game{flex-basis:min(92vw,560px)}
-}
-@media (min-width:700px) and (max-aspect-ratio:1/1){
-  .game{flex-basis:calc(50% - 24px)}
-  .gt{margin-top:-28px}
-}
-/* низкий экран (телефон лёжа): всё меньше, карточки рядом */
+@media (max-width:699px){.logo.tall{width:min(74vw,420px)}}
+/* низкий экран (телефон лёжа): шапка меньше */
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   .screen{gap:10px}
   .logo.wide{width:min(70vw,90vh)}
   .tag{font-size:14px}
-  .game{flex-basis:min(40vw,46vh*1.9)}
-  .shot{aspect-ratio:2.2/1}
   .play{min-height:46px;font-size:20px;margin:8px 0 2px;border-width:3px}
   .about,.made{display:none}
   .sun{width:70px}
@@ -172,16 +185,73 @@ window.GAMES = [{"id":"luchiki","status":"ready","title":"Лучики","tag":"�
   var box = document.getElementById('games');
   (window.GAMES || []).forEach(function (g) {
     if (g.status !== 'ready') return;
-    var t = bubble([g.title], 800, 150, 0);
+    // длинное название — буквы помельче, чтобы не вылезало за карточку
+    var t = bubble([g.title], 800, Math.min(150, Math.round(720 / (g.title.length * 0.6))), 0);
     var a = document.createElement('a');
     a.className = 'game';
     a.href = g.url + (location.protocol === 'file:' ? '#hub' : '');
-    a.innerHTML = '<div class="shot">' + (g.cover ? '<img src="' + g.cover + '" alt="">' : '') + '</div>' +
+    a.innerHTML = '<div class="shot">' + (g.cover ? '<img src="' + g.cover + '" alt="">' : '') +
+      '<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.870l13-7.500a1 1 0 0 0 0-1.740l-13-7.500A1 1 0 0 0 7 4.500Z"/></svg></span></div>' +
       '<svg class="gt" viewBox="0 0 800 220" role="img" aria-label="' + esc(g.title) + '">' + t.svg + '</svg>' +
+      '<span class="gname" aria-hidden="true">' + esc(g.title) + '</span>' +
       (g.tag ? '<p class="about">' + esc(g.tag) + '</p>' : '') +
       '<span class="play">Играть<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.870l13-7.500a1 1 0 0 0 0-1.740l-13-7.500A1 1 0 0 0 7 4.500Z"/></svg></span>';
     box.appendChild(a);
   });
+  // для проверки раскладки: ?n=12 — показать столько плиток (копии тех же игр)
+  var want = +(new URLSearchParams(location.search).get('n') || 0), have = box.children.length;
+  for (var k = have; have && k < Math.min(want, 40); k++) box.appendChild(box.children[k % have].cloneNode(true));
+
+  // Плитки — на один экран: пробуем 1, 2, 3… колонки и берём самые крупные плитки, при которых всё влезает.
+  // Плитка уже 300 px — без описания и кнопки (▶ на картинке), уже 180 px — иконка с названием под ней.
+  // Если не влезают даже иконки — шапка поменьше, а уж потом прокрутка
+  function fit() {
+    var tiles = box.children, n = tiles.length;
+    if (!n) return;
+    var screen = box.parentNode, cs = getComputedStyle(screen);
+    var W = Math.min(1240, screen.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    var gap = Math.round(Math.max(14, Math.min(40, W * 0.03)));
+    box.style.setProperty('--gap', gap + 'px');
+    var MIN = 96, MAX = 540;
+    function mode(tw) { return tw >= 300 ? 'card' : tw >= 180 ? 'compact' : 'icon'; }
+    function set(tw) {
+      box.style.setProperty('--tw', Math.floor(tw) + 'px');
+      box.className = 'games ' + mode(tw);
+    }
+    function availH() {
+      var head = screen.querySelector('header'), made = screen.querySelector('.made');
+      var g = parseFloat(cs.rowGap || cs.gap) || 0;
+      var used = head.offsetHeight + (made.offsetParent ? made.offsetHeight + g : 0) + g;
+      return window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - used - 12;
+    }
+    function tileH() {
+      var h = 0;
+      for (var i = 0; i < tiles.length; i++) h = Math.max(h, tiles[i].offsetHeight);
+      return h + 10; // тень под плиткой
+    }
+    function tryFit() {
+      var H = availH();
+      for (var c = 1; c <= n; c++) {
+        var tw = Math.min(MAX, (W - gap * (c - 1)) / c);
+        if (tw < MIN) break;
+        set(tw);
+        var rows = Math.ceil(n / c);
+        if (rows * tileH() + (rows - 1) * gap <= H) return true;
+      }
+      return false;
+    }
+    document.body.classList.remove('tight');
+    if (tryFit()) return;
+    document.body.classList.add('tight');
+    if (tryFit()) return;
+    // совсем много игр: иконки, сколько влезает в ряд, — и листаем
+    var cols = Math.max(1, Math.floor((W + gap) / (MIN + 24 + gap)));
+    set(Math.min(150, (W - gap * (cols - 1)) / cols));
+  }
+  fit();
+  var fitT = 0;
+  window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   // Облака и искры
   var sky = document.getElementById('sky');
