@@ -1,0 +1,37 @@
+{
+  "lang": "ru",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "name": "Зимний домик",
+  "short_name": "Зимний домик",
+  "description": "Герои живут в своём домике: расставь мебель, наряди героя, готовь, мойся, смотри телевизор, катайся с горки и лепи снеговика. Сутки — 23 минуты",
+  "start_url": "./index.html",
+  "scope": "../../",
+  "orientation": "landscape",
+  "background_color": "#2a1846",
+  "theme_color": "#2a1846",
+  "icons": [
+    {
+      "src": "../../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
