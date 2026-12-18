@@ -1,0 +1,37 @@
+{
+  "lang": "ru",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "name": "Покатушки",
+  "short_name": "Покатушки",
+  "description": "Снежная гора, три участка и большая ёлка у Домика внизу. Катись на ватрушке, санках, лыжах, сноуборде или ледянке, проезжай сквозь арки — игрушки срываются и летят на ёлку. Плюх в сугроб — тоже весело. Можно вдвоём",
+  "start_url": "./index.html",
+  "scope": "../../",
+  "orientation": "landscape",
+  "background_color": "#2a1846",
+  "theme_color": "#2a1846",
+  "icons": [
+    {
+      "src": "../../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
