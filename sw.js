@@ -2,7 +2,7 @@
 // Когда интернет есть — всегда берёт свежую версию, поэтому обновления приходят сразу.
 // Файл собирается автоматически (node build.mjs): вместо меток подставляются версия и список страниц.
 
-const VERSION = '9a564e8187';
+const VERSION = '6b83e097a3';
 const CACHE = 'risunki-' + VERSION;
 const CORE = [["index.html","./"],["manifest.webmanifest"],["games/luchiki/index.html","games/luchiki/"],["games/luchiki/manifest.webmanifest"],["games/gonki/index.html","games/gonki/"],["games/gonki/manifest.webmanifest"],["games/domik/index.html","games/domik/"],["games/domik/manifest.webmanifest"],["games/raskraska/index.html","games/raskraska/"],["games/raskraska/manifest.webmanifest"],["games/yarmarka/index.html","games/yarmarka/"],["games/yarmarka/manifest.webmanifest"],["games/pokatushki/index.html","games/pokatushki/"],["games/pokatushki/manifest.webmanifest"],["assets/icons/icon-192.png"],["assets/icons/icon-512.png"],["assets/icons/icon-maskable-512.png"],["assets/icons/apple-touch-icon.png"]];
 
